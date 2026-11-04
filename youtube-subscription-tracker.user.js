@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Subscription Tracker
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.20.2
+// @version      2026.11.04
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-subscription-tracker.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-subscription-tracker.user.js
 // @description  Auto-track which Subscription videos you've opened and resume scanning from where you left off
@@ -27,6 +27,7 @@
     titleLink: 'h3 a[href*="/watch?v="]',
     titleAttribute: "h3 [title]",
     titleHeading: "h3",
+    thumbnailBadge: "badge-shape",
     continuationItem: "ytd-continuation-item-renderer",
     spinner: "#spinnerContainer.active, #spinner.ytd-feed-filter-chip-bar-renderer",
     shelfSubscribeButton: "ytd-shelf-renderer #dismissible #title-container #subscribe-button",
@@ -52,6 +53,7 @@
   ];
 
   const DURATION_SUFFIX_REGEX = /\s*\d{1,2}:\d{2}(?::\d{2})?\s*$/;
+  const DURATION_BADGE_REGEX = /^\d{1,2}:\d{2}(?::\d{2})?$/;
 
   const CONFIG = {
     maxOpened: 500,
@@ -182,6 +184,13 @@
       if (raw) return stripDuration(raw);
     }
     return "Unknown Video";
+  }
+
+  // Live streams and premieres sit in the row at the top of the feed while they run, and upcoming ones until they start, so recording one sent Resume to the top instead of the user's place. Those carry a live or scheduled badge where a finished video carries its duration, which is the one signal that does not depend on the UI language.
+  function isFinishedVideo(container) {
+    return Array.from(container.querySelectorAll(SELECTORS.thumbnailBadge)).some((badge) =>
+      DURATION_BADGE_REGEX.test(badge.textContent.trim()),
+    );
   }
 
   function extractVideoData(container, id) {
@@ -382,6 +391,10 @@
       if (!id) return;
       const container = link.closest(SELECTORS.videoItem);
       if (!container) return; // ignore clicks outside the subscription feed grid
+      if (!isFinishedVideo(container)) {
+        log.info(`Skipped live or upcoming: "${extractTitle(container)}" (${id})`);
+        return;
+      }
 
       this._recordOpened(id, container);
     }
