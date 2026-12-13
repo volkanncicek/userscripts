@@ -23,3 +23,11 @@ This repo is the source of truth for the userscripts installed in the browser; t
 - A credential or a value that locates a person, such as home coordinates, lives in Tampermonkey storage and is read with `GM_getValue`; the repo is public, so the file names the key and never holds the value.
 - A script that matches every site (`*://*/*`) does nothing until it is turned on for a host from the Tampermonkey menu, keeping those hosts in an `enabledHosts` array, and carries `@noframes` so it neither runs nor adds a menu entry in every iframe; `enhanced-scroll-controls` is the reference.
 - A change is finished once it has been tried on the live site in the browser. Lint passing says nothing about a selector the site renamed.
+
+## Instagram Toolkit
+
+- **Diagnose a cleaner failure by running Start yourself** in a tab of the owner's signed-in Chrome, with a page log of status, dialogs and toasts, rather than round-tripping fixes through him. He approved removals dated on or before 2016-12-31; anything wider is asked before each deletion.
+- **Keep the tab in front**: Instagram does not update a hidden page. The known limits are in the open-work list.
+- **Throttling shows first as a late done toast** (seconds, then minutes) after one to two hundred removals in a day; stop for at least 12 hours.
+- **Force Page Visibility on instagram.com never helped and can defeat the Toolkit's hold-while-hidden**; if it is still on, suggest turning it off.
+- **Read a full follower or following list from the data export**, not the page: Instagram treats reading one as automation.
