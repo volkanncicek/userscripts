@@ -27,7 +27,8 @@ This repo is the source of truth for the userscripts installed in the browser; t
 ## Instagram Toolkit
 
 - **Diagnose a cleaner failure by running Start yourself** in a tab of the owner's signed-in Chrome, with a page log of status, dialogs and toasts, rather than round-tripping fixes through him. He approved removals dated on or before 2016-12-31; anything wider is asked before each deletion.
-- **Keep the tab in front**: Instagram does not update a hidden page. The known limits are in the open-work list.
+- **Keep the tab in front**: Instagram does not update a hidden page, so runs hold while the tab is hidden. A stop with the tab in front would be a new cause. What is still unverified live is in `BACKLOG.md`.
+- **Count's numbers are lower bounds, and Start does not depend on them**: Instagram loads a long list in bursts with long pauses, so the same list counts differently from one scroll to the next, while a year shown as "none" is exact. An exact count would have to come from the data export. Start removes from the top until Instagram shows "No results".
 - **Throttling shows first as a late done toast** (seconds, then minutes) after one to two hundred removals in a day; stop for at least 12 hours.
 - **Force Page Visibility on instagram.com never helped and can defeat the Toolkit's hold-while-hidden**; if it is still on, suggest turning it off.
 - **Read a full follower or following list from the data export**, not the page: Instagram treats reading one as automation.
