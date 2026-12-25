@@ -8,7 +8,7 @@ This is a small single-maintainer project. Expect an acknowledgement within a we
 
 ## What the scripts touch
 
-- **The pages they match, with your session.** A userscript runs inside the page, so its requests to that site carry your login. Each script's `@match`, `@grant` and `@connect` lines are the full list of where it runs and what it may reach beyond the page.
+- **The pages they match, with your session.** A userscript runs inside the page, so its requests to that site carry your login. Each script's `@match`, `@include`, `@grant` and `@connect` lines are the full list of where it runs and what it may reach beyond the page.
 - **Tampermonkey storage and the page's own storage.** Settings and state are saved there. A credential or a value that locates a person is read from Tampermonkey storage and never written in this repo.
 - **Updates come from `main`.** Every script's update URL points at its raw file on that branch, so a commit there reaches every installed copy. That is why `main` accepts only pull requests.
 
