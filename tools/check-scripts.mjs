@@ -1,6 +1,4 @@
-// Enforces the conventions in AGENTS.md that ESLint cannot see: the values that make a script self-updating and keep
-// its Tampermonkey identity stable, grants that match what the code uses, the README table, the per-site opt-in for
-// scripts that match every site, English-only comments, and one prefixed log helper.
+// Enforces the conventions in AGENTS.md that ESLint cannot see: the values that make a script self-updating and keep its Tampermonkey identity stable, grants that match what the code uses, the README table, the per-site opt-in for scripts that match every site, English-only comments, and one prefixed log helper.
 import { readFileSync, readdirSync } from "node:fs";
 import * as espree from "espree";
 

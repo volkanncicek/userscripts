@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GTU Announcement Dates
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.16
+// @version      2026.12.25
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/gtu-announcement-dates.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/gtu-announcement-dates.user.js
 // @description  Adds each announcement's last-updated date to the Gebze Technical University announcement lists.
@@ -125,10 +125,7 @@
 
   purgeExpired();
 
-  // The site is a Next.js app: when hydration finds the server HTML changed (our labels change it), React
-  // re-renders the body and drops the labels and the processed marker with it. So the observer stays on for
-  // the life of the page and labels the re-rendered list again, mostly from cache. It watches the root
-  // because at document-start the body does not exist yet.
+  // The site is a Next.js app: when hydration finds the server HTML changed (our labels change it), React re-renders the body and drops the labels and the processed marker with it. So the observer stays on for the life of the page and labels the re-rendered list again, mostly from cache. It watches the root because at document-start the body does not exist yet.
   new MutationObserver(() => {
     if (document.querySelector(SELECTORS.list)) processAnnouncements();
   }).observe(document.documentElement, { childList: true, subtree: true });
