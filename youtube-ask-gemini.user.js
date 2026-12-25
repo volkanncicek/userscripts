@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube: Ask Gemini
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.16
+// @version      2026.12.25
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-ask-gemini.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-ask-gemini.user.js
 // @description  Adds a Gemini button to the YouTube watch page. One click hands the video's title, channel, link and full description to Gemini in a new tab, types the prompt into the composer and submits it.
@@ -315,9 +315,9 @@ Listeleri numaralandırma, madde olarak yaz; sıralamanın kendisi anlam taşım
     }
   }
 
-  if (location.hostname.endsWith("youtube.com")) {
+  if (location.hostname === "www.youtube.com") {
     new GeminiLauncher().start();
-  } else if (location.hostname.endsWith("gemini.google.com")) {
+  } else if (location.hostname === "gemini.google.com") {
     new GeminiComposer().start();
   }
 })();
