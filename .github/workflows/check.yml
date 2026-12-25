@@ -5,26 +5,55 @@ on:
     branches: [main]
   pull_request:
 
-permissions:
-  contents: read
+# Nothing by default; each job states the one permission it needs. This workflow runs on `pull_request`, so it executes code from forks, and reading the checkout is all any job here ever needs.
+permissions: {}
+
+concurrency:
+  group: check-${{ github.ref }}
+  # Only a superseded pull-request run is cancelled. Every push to main runs to the end, so each commit there keeps its own result.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-node@v7
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
+
       - run: npm ci
+
       - run: npm run check
+
       - name: versions against the previous push or the PR base
         env:
+          EVENT_NAME: ${{ github.event_name }}
           BEFORE: ${{ github.event.before }}
           BASE_REF: ${{ github.base_ref }}
         run: |
-          if [ "${{ github.event_name }}" = pull_request ]; then base="origin/$BASE_REF"; else base="$BEFORE"; fi
+          if [ "$EVENT_NAME" = pull_request ]; then base="origin/$BASE_REF"; else base="$BEFORE"; fi
           node tools/check-versions.mjs --base "$base"
+
+  zizmor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Findings fail the job and print in its log; uploading them to code scanning would need security-events: write.
+          advanced-security: false
