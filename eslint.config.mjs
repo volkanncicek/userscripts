@@ -16,8 +16,7 @@ export default [
     },
     rules: {
       ...userscripts.configs.recommended.rules,
-      // @include stays where no @match can express the pattern (a wildcard inside a hostname, a regex over any
-      // host's path); a comment inside the metadata block to silence it per line is itself invalid metadata.
+      // @include stays where no @match can express the pattern (a wildcard inside a hostname, a regex over any host's path); a comment inside the metadata block to silence it per line is itself invalid metadata.
       "userscripts/better-use-match": "off",
       strict: ["error", "function"],
       "no-var": "error",

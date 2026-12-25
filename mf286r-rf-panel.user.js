@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         MF286R RF Panel
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.16
+// @version      2026.12.25
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/mf286r-rf-panel.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/mf286r-rf-panel.user.js
 // @description  ZTE MF286R (TT Magnet) live RF dashboard with red/green bars + per-metric hover tooltips, instant ↓/↑ throughput + session uptime, a CellMapper deep link for the serving tower, DNS set, and a 4G-only (RAT) lock. Self-contained, runs against the modem web UI. Verified against firmware FW_TT_ZTE_MF286R_v01_20240918 (goform API, field names + AD-hash scheme read from the modem's own service.js/net_select.js).
@@ -18,17 +18,14 @@
     pollMs: 2000,
     defaultMapZoom: 15,
   };
-  // The home location lives in this script's Tampermonkey storage as `home` = { lat, lon, zoom? } so it never enters
-  // the public source. CellMapper has no URL parameter that jumps to an eNB (it strips `site=`) but honours
-  // latitude/longitude, so with a home set the tower link opens on the local towers. Blank opens the plain provider map.
+  // The home location lives in this script's Tampermonkey storage as `home` = { lat, lon, zoom? } so it never enters the public source. CellMapper has no URL parameter that jumps to an eNB (it strips `site=`) but honours latitude/longitude, so with a home set the tower link opens on the local towers. Blank opens the plain provider map.
   const HOME = GM_getValue("home", { lat: "", lon: "" });
   const ENDPOINTS = {
     get: "/goform/goform_get_cmd_process",
     set: "/goform/goform_set_cmd_process",
   };
   const POSITION_KEY = "mfrf-pos";
-  // A superset of fields: firmware builds differ in whether they expose `sinr` or `Z_SINR`, `rsrq` or `lte_rsrq`, and
-  // each metric picks the first non-empty candidate.
+  // A superset of fields: firmware builds differ in whether they expose `sinr` or `Z_SINR`, `rsrq` or `lte_rsrq`, and each metric picks the first non-empty candidate.
   const POLL_FIELDS = [
     "network_type",
     "rssi",
@@ -179,8 +176,7 @@
 
   const log = (...args) => console.log("[MF286R RF Panel]", ...args);
 
-  // Deliberately not strict UTF-8: each UTF-16 code unit is encoded on its own, so a surrogate pair becomes two
-  // 3-byte sequences. That keeps the digest identical to the Joseph Myers MD5 this script has always signed with.
+  // Deliberately not strict UTF-8: each UTF-16 code unit is encoded on its own, so a surrogate pair becomes two 3-byte sequences. That keeps the digest identical to the Joseph Myers MD5 this script has always signed with.
   function utf8Bytes(text) {
     const bytes = [];
     for (let i = 0; i < text.length; i++) {
@@ -372,8 +368,7 @@
     let bands = data.lte_ca_pcell_band ? `B${data.lte_ca_pcell_band}` : "—";
     if (data.lte_ca_pcell_bandwidth) bands += `@${data.lte_ca_pcell_bandwidth}MHz`;
     if (!carrierAggregation) return bands;
-    // lte_ca_scell_band names one secondary carrier; with 3+ carriers only lte_ca_scell_info ("…,band,…;" per extra
-    // carrier) lists them all.
+    // lte_ca_scell_band names one secondary carrier; with 3+ carriers only lte_ca_scell_info ("…,band,…;" per extra carrier) lists them all.
     if (data.lte_ca_scell_band) return `${bands} +B${data.lte_ca_scell_band}`;
     if (!data.lte_ca_scell_info) return bands;
     const secondary = data.lte_ca_scell_info
@@ -399,8 +394,7 @@
       cellElement.textContent = `${enb} / ${cell}`;
       return;
     }
-    // CellMapper resolves the provider from an unpadded MNC (Turk Telekom is 3, not 03). The eNB goes to the clipboard
-    // on click so it can be pasted into CellMapper's search box.
+    // CellMapper resolves the provider from an unpadded MNC (Turk Telekom is 3, not 03). The eNB goes to the clipboard on click so it can be pasted into CellMapper's search box.
     const mnc = String(data.mnc).replace(/^0+/, "") || String(data.mnc);
     let url = `https://www.cellmapper.net/map?MCC=${data.mcc}&MNC=${mnc}&type=LTE`;
     if (HOME.lat && HOME.lon) {

@@ -1,5 +1,4 @@
-// Guards what Tampermonkey's updater relies on between two versions of a script: a higher @version, a stable identity
-// and stable storage keys. Usage: node tools/check-versions.mjs [--base <ref>] [--staged]
+// Guards what Tampermonkey's updater relies on between two versions of a script: a higher @version, a stable identity and stable storage keys. Usage: node tools/check-versions.mjs [--base <ref>] [--staged]
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { parseArgs } from "node:util";

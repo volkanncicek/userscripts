@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Google Search Map Preview → Google Maps
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.16
+// @version      2026.12.25
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/google-map-preview-to-maps.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/google-map-preview-to-maps.user.js
 // @description  Opens Google Maps when you click the map preview in search results
@@ -56,8 +56,7 @@
     height > CONFIG.cardMinHeight &&
     height < CONFIG.cardMaxHeight;
 
-  // The map widget renders several parallel layers, so the card is the topmost card-sized ancestor carrying the map
-  // attribution text: that one covers every layer.
+  // The map widget renders several parallel layers, so the card is the topmost card-sized ancestor carrying the map attribution text: that one covers every layer.
   function findCardForTile(tile) {
     let card = null;
     for (let element = tile; element && element !== document.body; element = element.parentElement) {

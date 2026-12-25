@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube: Resume Where Left Off
 // @namespace    github.com/volkanncicek/userscripts
-// @version      2026.10.16
+// @version      2026.12.25
 // @updateURL    https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-resume-playback.user.js
 // @downloadURL  https://raw.githubusercontent.com/volkanncicek/userscripts/main/youtube-resume-playback.user.js
 // @description  Resume YouTube videos from where you left off, even with watch history disabled. URL polling + a single listener keep it stable.
@@ -117,8 +117,7 @@
       this.pendingResumeTime = null;
     }
 
-    // Attach the timeupdate listener to a <video> exactly once. YouTube reuses the same element across
-    // navigations, so re-binding per video would leak listeners; one listener reads currentVideoId instead.
+    // Attach the timeupdate listener to a <video> exactly once. YouTube reuses the same element across navigations, so re-binding per video would leak listeners; one listener reads currentVideoId instead.
     _attachSaver(video) {
       if (this.boundVideos.has(video)) return;
       this.boundVideos.add(video);
