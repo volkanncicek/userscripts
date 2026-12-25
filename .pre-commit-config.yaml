@@ -1,0 +1,57 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-merge-conflict
+      - id: check-added-large-files
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
+
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
+    hooks:
+      - id: markdownlint
+        # A single `@AGENTS.md` import line, which is Claude Code syntax rather than a document.
+        exclude: ^CLAUDE\.md$
+
+  # These run from node_modules, so their versions come from package-lock.json and match what CI runs. Each one checks the whole repo on every commit, because a config or tooling change can break a script the commit does not touch.
+  - repo: local
+    hooks:
+      - id: scripts
+        name: script headers and code rules
+        entry: npm run --silent scripts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: eslint
+        name: eslint
+        entry: npm run --silent lint
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: prettier
+        name: prettier
+        entry: npm run --silent format:check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: versions
+        # Compares the staged files with HEAD, so in CI it has nothing to compare; the versions job covers that with the PR base.
+        name: version bumps, identities and storage keys
+        entry: npm run --silent versions -- --staged
+        language: system
+        pass_filenames: false
+        always_run: true

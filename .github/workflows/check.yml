@@ -14,7 +14,28 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  check:
+  hooks:
+    # The lint, format and secret checks, from the same .pre-commit-config.yaml the workstation runs.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - uses: j178/prek-action@a823005f58e444f53aa44082571ac2cc45c38a87 # v3.1.3
+
+  versions:
+    # Tampermonkey fetches a script only when its @version rises, so every changed script is compared with what main held before.
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -31,8 +52,6 @@ jobs:
           cache: npm
 
       - run: npm ci
-
-      - run: npm run check
 
       - name: versions against the previous push or the PR base
         env:
