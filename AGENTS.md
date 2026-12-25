@@ -9,7 +9,7 @@ This repo is the source of truth for the userscripts installed in the browser; t
 - The repo is public. Work scripts, internal hostnames and anything that identifies an employer's systems belong in the private work repo, not here.
 - The repo is MIT licensed, so code copied from another project needs a licence that allows redistribution under MIT. GPL code does not; reimplement the idea from its public description instead of porting the code.
 - Update the table in `README.md` when a script is added or removed.
-- `npm run check` must pass before a commit; `npm run format` fixes formatting. `tools/check-scripts.mjs` is the authority on header layout and the code rules it can see in a single file, and `tools/check-versions.mjs` compares changed scripts against a git base so a missed version bump or a renamed identity or storage key fails before it ships. `npm install` wires both into a pre-commit hook through `core.hooksPath`, and CI runs them on every push.
+- `prek run --all-files` must pass before a commit; `npm run format` fixes formatting. The checks are listed once, in `.pre-commit-config.yaml`. `tools/check-scripts.mjs` is the authority on header layout and the code rules it can see in a single file, and `tools/check-versions.mjs` compares changed scripts against a git base so a missed version bump or a renamed identity or storage key fails before it ships. `npm ci` and then `prek install`, once per clone, make every check run on each commit, and CI runs them on every pull request and push to `main`.
 
 ## Code standard
 

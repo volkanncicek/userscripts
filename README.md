@@ -3,7 +3,7 @@
 Personal userscripts for [Tampermonkey](https://www.tampermonkey.net/). Open a file's raw link to install it; each one points its update URL back here, so the extension pulls new versions by itself.
 
 | Script | What it does |
-|---|---|
+| --- | --- |
 | [bitwarden-icon-enabler](https://raw.githubusercontent.com/volkanncicek/userscripts/main/bitwarden-icon-enabler.user.js) | Makes Bitwarden offer autofill on the e-Devlet and GTU login fields |
 | [enhanced-scroll-controls](https://raw.githubusercontent.com/volkanncicek/userscripts/main/enhanced-scroll-controls.user.js) | Scroll-to-bottom button and an endless-scroll toggle, turned on per site from the Tampermonkey menu |
 | [force-page-visibility](https://raw.githubusercontent.com/volkanncicek/userscripts/main/force-page-visibility.user.js) | Makes the sites you turn it on for believe they are visible, so their background tabs keep running |
